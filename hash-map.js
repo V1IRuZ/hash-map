@@ -32,4 +32,14 @@ export default class HashMap {
     const list = this.buckets[hashKey];
     list.append(key, value);
   }
+
+  get(key) {
+    const hashKey = this.hash(key);
+
+    if(!this.buckets[hashKey]) {
+      return null;
+    }
+
+    return this.buckets[hashKey].find(key);
+  }
 }
