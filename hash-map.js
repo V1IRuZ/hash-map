@@ -1,8 +1,10 @@
+import { Node, LinkedList } from "./linked-list.js";
+
 export default class HashMap {
   constructor() {
     this.capacity = 16;
     this.loadFactor = 0.75;
-    this.buckets = [];
+    this.buckets = new Array(this.capacity).fill(null);
   }
 
   hash(key) {
@@ -13,7 +15,21 @@ export default class HashMap {
       hashCode = primeNumber * hashCode + key.charCodeAt(i);
       hashCode = hashCode % 16;
     }
-    
+
     return hashCode;
+  }
+
+  set(key, value) {
+    const hashKey = this.hash(key);
+
+    if (!this.buckets[hashKey]) {
+      const newList = new LinkedList();
+      newList.append(key, value);
+      this.buckets[hashKey] = newList;
+      return;
+    }
+
+    const list = this.buckets[hashKey];
+    list.append(key, value);
   }
 }
