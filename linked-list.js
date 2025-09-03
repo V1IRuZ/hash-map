@@ -29,6 +29,17 @@ class LinkedList {
 
     currentNode.nextNode = newNode;
   }
+
+  find(key) {
+    let currentNode = this.head;
+    while (currentNode) {
+      if (currentNode.key === key) {
+        return currentNode.value;
+      }
+      currentNode = currentNode.nextNode;
+    }
+    return null;
+  }
 }
 
 export { Node, LinkedList }
