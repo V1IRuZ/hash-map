@@ -91,4 +91,8 @@ export default class HashMap {
     }
     return storedKeys;
   }
+
+  clear() {
+    return this.buckets.fill(null);
+  }
 }
