@@ -31,6 +31,8 @@ export default class HashMap {
 
     const list = this.buckets[hashKey];
     list.append(key, value);
+
+    this.resize();
   }
 
   get(key) {
@@ -135,7 +137,7 @@ export default class HashMap {
       if (bucket) {
         let currentNode = bucket.head;
         while (currentNode) {
-          const pair = [currentNode.key, currentNode.value]
+          const pair = [currentNode.key, currentNode.value];
           keyValuePairs.push(pair);
           currentNode = currentNode.nextNode;
         }
@@ -143,5 +145,29 @@ export default class HashMap {
     }
 
     return keyValuePairs;
+  }
+
+  resize() {
+    const currentLoad = this.length() / this.capacity;
+    if (currentLoad <= this.loadFactor) {
+      return;
+    }
+
+    const oldBuckets = this.entries();
+    this.capacity *= 2;
+    this.buckets = new Array(this.capacity).fill(null);
+
+    oldBuckets.forEach(([key, value]) => {
+      const newHashKey = this.hash(key);
+
+      if (!this.buckets[newHashKey]) {
+        const newList = new LinkedList();
+        newList.append(key, value);
+        this.buckets[newHashKey] = newList;
+      } else {
+        const list = this.buckets[newHashKey];
+        list.append(key, value);
+      }
+    });
   }
 }
