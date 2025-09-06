@@ -41,7 +41,7 @@ export default class HashMap {
     }
 
     const foundNode = this.buckets[hashKey].find(key);
-    if(foundNode) {
+    if (foundNode) {
       return foundNode.value;
     }
 
@@ -50,15 +50,15 @@ export default class HashMap {
 
   has(key) {
     const hashKey = this.hash(key);
-    const emptyBucket = !this.buckets[hashKey]
-    
+    const emptyBucket = !this.buckets[hashKey];
+
     if (emptyBucket) {
       return false;
     }
-    
+
     const foundNode = this.buckets[hashKey].find(key);
     if (foundNode) {
-      return true
+      return true;
     }
 
     return false;
@@ -71,15 +71,15 @@ export default class HashMap {
     }
 
     const wasRemoved = this.buckets[hashKey].removeNode(key);
-    if(!wasRemoved) {
+    if (!wasRemoved) {
       return false;
     }
 
-    if(!this.buckets[hashKey].head) {
+    if (!this.buckets[hashKey].head) {
       this.buckets[hashKey] = null;
     }
 
-    return true
+    return true;
   }
 
   length() {
@@ -100,15 +100,31 @@ export default class HashMap {
     let storedKeys = [];
 
     for (const bucket of this.buckets) {
-      if(bucket) {
+      if (bucket) {
         let currentNode = bucket.head;
         while (currentNode) {
-          storedKeys.push(currentNode.key)
+          storedKeys.push(currentNode.key);
           currentNode = currentNode.nextNode;
         }
       }
     }
 
     return storedKeys;
+  }
+
+  values() {
+    let storedValues = [];
+
+    for (const bucket of this.buckets) {
+      if (bucket) {
+        let currentNode = bucket.head;
+        while (currentNode) {
+          storedValues.push(currentNode.value);
+          currentNode = currentNode.nextNode;
+        }
+      }
+    }
+
+    return storedValues;
   }
 }
