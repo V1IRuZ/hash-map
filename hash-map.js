@@ -127,4 +127,21 @@ export default class HashMap {
 
     return storedValues;
   }
+
+  entries() {
+    let keyValuePairs = [];
+
+    for (const bucket of this.buckets) {
+      if (bucket) {
+        let currentNode = bucket.head;
+        while (currentNode) {
+          const pair = [currentNode.key, currentNode.value]
+          keyValuePairs.push(pair);
+          currentNode = currentNode.nextNode;
+        }
+      }
+    }
+
+    return keyValuePairs;
+  }
 }
