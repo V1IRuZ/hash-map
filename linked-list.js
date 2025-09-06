@@ -16,15 +16,23 @@ class LinkedList {
 
     if(!this.head) {
       this.head = newNode;
+      return;
     }
 
     let currentNode = this.head;
     while(currentNode.nextNode) {
       // When a key exists, update its value
       if (currentNode.key === key) {
-        return currentNode.value = value;
+        currentNode.value = value;
+        return
       }
       currentNode = currentNode.nextNode;
+    }
+
+    // If tail Node's key exists, update its value
+    if (currentNode.key === key) {
+      currentNode.value = value;
+      return
     }
 
     currentNode.nextNode = newNode;
