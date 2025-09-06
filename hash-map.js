@@ -95,4 +95,20 @@ export default class HashMap {
   clear() {
     return this.buckets.fill(null);
   }
+
+  keys() {
+    let storedKeys = [];
+
+    for (const bucket of this.buckets) {
+      if(bucket) {
+        let currentNode = bucket.head;
+        while (currentNode) {
+          storedKeys.push(currentNode.key)
+          currentNode = currentNode.nextNode;
+        }
+      }
+    }
+
+    return storedKeys;
+  }
 }
