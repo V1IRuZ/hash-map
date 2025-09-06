@@ -48,6 +48,31 @@ class LinkedList {
     }
     return null;
   }
+
+  removeNode(key) {
+    if(!this.head) {
+      return false;
+    }
+
+    if(this.head.key === key) {
+      this.head = this.head.nextNode;
+      return true;
+    }
+
+    let currentNode = this.head;
+    let previousNode = null;
+
+    while(currentNode) {
+      if(currentNode.key === key) {
+        previousNode.nextNode = currentNode.nextNode;
+        return true;
+      }
+      previousNode = currentNode;
+      currentNode = currentNode.nextNode;
+    }
+    
+    return false;
+  }
 }
 
 export { Node, LinkedList }
