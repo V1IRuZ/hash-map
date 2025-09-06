@@ -36,10 +36,13 @@ export default class HashMap {
   get(key) {
     const hashKey = this.hash(key);
 
-    if(!this.buckets[hashKey]) {
+    if (!this.buckets[hashKey]) {
       return null;
     }
 
-    return this.buckets[hashKey].find(key);
+    const listNode = this.buckets[hashKey].find(key);
+    const nodeValue = listNode.value;
+
+    return nodeValue;
   }
 }
