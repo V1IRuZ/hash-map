@@ -74,11 +74,21 @@ export default class HashMap {
     if(!wasRemoved) {
       return false;
     }
-    
+
     if(!this.buckets[hashKey].head) {
       this.buckets[hashKey] = null;
     }
 
     return true
+  }
+
+  length() {
+    let storedKeys = 0;
+    for (let bucket of this.buckets) {
+      if (bucket) {
+        storedKeys = storedKeys + bucket.size();
+      }
+    }
+    return storedKeys;
   }
 }
