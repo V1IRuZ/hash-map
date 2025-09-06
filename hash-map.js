@@ -40,10 +40,12 @@ export default class HashMap {
       return null;
     }
 
-    const listNode = this.buckets[hashKey].find(key);
-    const nodeValue = listNode.value;
+    const foundNode = this.buckets[hashKey].find(key);
+    if(foundNode) {
+      return foundNode.value;
+    }
 
-    return nodeValue;
+    return null;
   }
 
   has(key) {
@@ -60,5 +62,23 @@ export default class HashMap {
     }
 
     return false;
+  }
+
+  remove(key) {
+    const hashKey = this.hash(key);
+    if (!this.buckets[hashKey]) {
+      return false;
+    }
+
+    const wasRemoved = this.buckets[hashKey].removeNode(key);
+    if(!wasRemoved) {
+      return false;
+    }
+    
+    if(!this.buckets[hashKey].head) {
+      this.buckets[hashKey] = null;
+    }
+
+    return true
   }
 }
