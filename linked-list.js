@@ -34,7 +34,7 @@ class LinkedList {
     let currentNode = this.head;
     while (currentNode) {
       if (currentNode.key === key) {
-        return currentNode.value;
+        return currentNode;
       }
       currentNode = currentNode.nextNode;
     }
