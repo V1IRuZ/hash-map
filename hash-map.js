@@ -45,4 +45,20 @@ export default class HashMap {
 
     return nodeValue;
   }
+
+  has(key) {
+    const hashKey = this.hash(key);
+    const emptyBucket = !this.buckets[hashKey]
+    
+    if (emptyBucket) {
+      return false;
+    }
+    
+    const foundNode = this.buckets[hashKey].find(key);
+    if (foundNode) {
+      return true
+    }
+
+    return false;
+  }
 }
