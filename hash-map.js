@@ -20,29 +20,29 @@ export default class HashMap {
   }
 
   set(key, value) {
-    const hashKey = this.hash(key);
+    const index = this.hash(key);
 
-    if (!this.buckets[hashKey]) {
+    if (!this.buckets[index]) {
       const newList = new LinkedList();
       newList.append(key, value);
-      this.buckets[hashKey] = newList;
+      this.buckets[index] = newList;
       return;
     }
 
-    const list = this.buckets[hashKey];
+    const list = this.buckets[index];
     list.append(key, value);
 
     this.resize();
   }
 
   get(key) {
-    const hashKey = this.hash(key);
+    const index = this.hash(key);
 
-    if (!this.buckets[hashKey]) {
+    if (!this.buckets[index]) {
       return null;
     }
 
-    const foundNode = this.buckets[hashKey].find(key);
+    const foundNode = this.buckets[index].find(key);
     if (foundNode) {
       return foundNode.value;
     }
@@ -51,14 +51,14 @@ export default class HashMap {
   }
 
   has(key) {
-    const hashKey = this.hash(key);
-    const emptyBucket = !this.buckets[hashKey];
+    const index = this.hash(key);
+    const emptyBucket = !this.buckets[index];
 
     if (emptyBucket) {
       return false;
     }
 
-    const foundNode = this.buckets[hashKey].find(key);
+    const foundNode = this.buckets[index].find(key);
     if (foundNode) {
       return true;
     }
@@ -67,18 +67,18 @@ export default class HashMap {
   }
 
   remove(key) {
-    const hashKey = this.hash(key);
-    if (!this.buckets[hashKey]) {
+    const index = this.hash(key);
+    if (!this.buckets[index]) {
       return false;
     }
 
-    const wasRemoved = this.buckets[hashKey].removeNode(key);
+    const wasRemoved = this.buckets[index].removeNode(key);
     if (!wasRemoved) {
       return false;
     }
 
-    if (!this.buckets[hashKey].head) {
-      this.buckets[hashKey] = null;
+    if (!this.buckets[index].head) {
+      this.buckets[index] = null;
     }
 
     return true;
@@ -86,7 +86,7 @@ export default class HashMap {
 
   length() {
     let storedKeys = 0;
-    for (let bucket of this.buckets) {
+    for (const bucket of this.buckets) {
       if (bucket) {
         storedKeys = storedKeys + bucket.size();
       }
@@ -95,7 +95,9 @@ export default class HashMap {
   }
 
   clear() {
-    return this.buckets.fill(null);
+    this.capacity = 16;
+    this.buckets = new Array(this.capacity).fill(null);
+    return;
   }
 
   keys() {
@@ -158,14 +160,14 @@ export default class HashMap {
     this.buckets = new Array(this.capacity).fill(null);
 
     oldBuckets.forEach(([key, value]) => {
-      const newHashKey = this.hash(key);
+      const newIndex = this.hash(key);
 
-      if (!this.buckets[newHashKey]) {
+      if (!this.buckets[newIndex]) {
         const newList = new LinkedList();
         newList.append(key, value);
-        this.buckets[newHashKey] = newList;
+        this.buckets[newIndex] = newList;
       } else {
-        const list = this.buckets[newHashKey];
+        const list = this.buckets[newIndex];
         list.append(key, value);
       }
     });
