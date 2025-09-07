@@ -7,7 +7,7 @@ export default class HashMap {
     this.buckets = new Array(this.capacity).fill(null);
   }
 
-  hash(key) {
+  #hash(key) {
     let hashCode = 0;
     const primeNumber = 31;
 
@@ -19,8 +19,32 @@ export default class HashMap {
     return hashCode;
   }
 
+  #resize() {
+    const currentLoad = this.length() / this.capacity;
+    if (currentLoad <= this.loadFactor) {
+      return;
+    }
+
+    const oldBuckets = this.entries();
+    this.capacity *= 2;
+    this.buckets = new Array(this.capacity).fill(null);
+
+    oldBuckets.forEach(([key, value]) => {
+      const newIndex = this.#hash(key);
+
+      if (!this.buckets[newIndex]) {
+        const newList = new LinkedList();
+        newList.append(key, value);
+        this.buckets[newIndex] = newList;
+      } else {
+        const list = this.buckets[newIndex];
+        list.append(key, value);
+      }
+    });
+  }
+
   set(key, value) {
-    const index = this.hash(key);
+    const index = this.#hash(key);
 
     if (!this.buckets[index]) {
       const newList = new LinkedList();
@@ -32,11 +56,11 @@ export default class HashMap {
     const list = this.buckets[index];
     list.append(key, value);
 
-    this.resize();
+    this.#resize();
   }
 
   get(key) {
-    const index = this.hash(key);
+    const index = this.#hash(key);
 
     if (!this.buckets[index]) {
       return null;
@@ -51,7 +75,7 @@ export default class HashMap {
   }
 
   has(key) {
-    const index = this.hash(key);
+    const index = this.#hash(key);
     const emptyBucket = !this.buckets[index];
 
     if (emptyBucket) {
@@ -67,7 +91,7 @@ export default class HashMap {
   }
 
   remove(key) {
-    const index = this.hash(key);
+    const index = this.#hash(key);
     if (!this.buckets[index]) {
       return false;
     }
@@ -147,29 +171,5 @@ export default class HashMap {
     }
 
     return keyValuePairs;
-  }
-
-  resize() {
-    const currentLoad = this.length() / this.capacity;
-    if (currentLoad <= this.loadFactor) {
-      return;
-    }
-
-    const oldBuckets = this.entries();
-    this.capacity *= 2;
-    this.buckets = new Array(this.capacity).fill(null);
-
-    oldBuckets.forEach(([key, value]) => {
-      const newIndex = this.hash(key);
-
-      if (!this.buckets[newIndex]) {
-        const newList = new LinkedList();
-        newList.append(key, value);
-        this.buckets[newIndex] = newList;
-      } else {
-        const list = this.buckets[newIndex];
-        list.append(key, value);
-      }
-    });
   }
 }
